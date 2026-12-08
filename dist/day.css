@@ -1,0 +1,52 @@
+.db-scope {color: #172e28; min-width: 0}
+.db-scope * {box-sizing: border-box}
+.db-title, .db-month, .db-form {display:flex; align-items:center; justify-content:space-between; gap:.6rem}
+.db-title {flex-wrap:wrap}
+.db-title h2 {margin:0; font: 500 clamp(1.55rem,2.4vw,2.1rem)/1.08 Georgia,serif;letter-spacing:-.045em}
+.db-scope button, .db-scope input {font:inherit}
+.db-scope button {cursor:pointer; color:inherit}
+.db-scope .db-text {border:0; padding:.25rem 0; background:transparent; color:#25674e; font-weight:650; font-size:.875rem;text-align:left}
+.db-text:hover:not(:disabled) {text-decoration:underline;text-underline-offset:.2em}
+.db-scope button:disabled {color:#68776c;cursor:default}
+.db-month {margin:1rem 0 .45rem}
+.db-month strong {font-size:1rem;font-weight:650;text-transform:capitalize}
+.db-month div {display:flex;gap:.3rem}
+.db-month button {font:1.55rem/1 Georgia,serif;background:transparent;border:1px solid #cbd4c8;border-radius:50%;width:1.8rem;height:1.8rem;display:grid;place-content:center}
+.db-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:.1rem;text-align:center}
+.db-grid span {color:#617166;font-size:.81rem;padding:.3rem 0}
+.db-grid button {position:relative;min-width:0;min-height:1.95rem;justify-self:center; padding:0;width:2rem;max-width:100%;border:1px solid transparent;background:transparent;border-radius:50%;font-size:.875rem}
+.db-grid button:hover,.db-month button:hover {background:#e8eee1}
+.db-grid button.db-muted {color:#6b756d}
+.db-grid button[aria-current] {border-color:#638771}
+.db-grid button[aria-pressed=true] {color:#fff;background:#245d45;border-color:#245d45}
+.db-mark::after {content:"";position:absolute;bottom:.11rem;left:calc(50% - 2px);width:4px;height:4px;background:currentColor;border-radius:50%}
+.db-count {font-size:.88rem;font-weight:650;background:#e4eedf;color:#285d42;border-radius:1rem;padding:.27rem .66rem}
+.db-meta {margin:.75rem 0 .45rem;color:#596b5f;font-size:.875rem}
+.db-title .db-meta {margin:0}
+.db-progress {height:4px;background:#dfe5da;border-radius:3px;margin:0 0 .7rem;overflow:hidden}
+.db-progress i {display:block;height:100%;background:#386b4d}
+.db-habit {display:flex;align-items:center;gap:.65rem;min-height:2.55rem;border-bottom:1px solid #dae1d7;cursor:pointer;font-size:1rem;overflow-wrap:anywhere}
+.db-habit input {margin:0;width:1.1rem;height:1.1rem;flex-shrink:0;accent-color:#286349}
+.db-habit input:checked+span {text-decoration:line-through;color:#576c5e}
+.db-form {margin:.9rem 0 .3rem;gap:.4rem}
+.db-form input {width:100%;min-width:0;padding:.48rem .6rem;border:1px solid #c3ccbf;color:#172e28;border-radius:.28rem;background:transparent}
+.db-form button {border:0;flex:0 0 2.3rem;align-self:stretch;border-radius:.28rem;background:#285e48;color:white;font-size:1.4rem;line-height:1}
+.db-message {font-size:.875rem;margin:.28rem 0;color:#315840}
+.db-message:empty {display:none}
+.db-history {max-height:14rem;overflow:auto}
+.db-history div {display:grid;font-size:.875rem;border-top:1px solid #d6ddd3;padding:.45rem 0}
+.db-history span {overflow-wrap:anywhere}
+.db-rituals {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:1.4rem}
+.db-rituals article {padding:0 1.15rem;border-left:1px solid #d4dace}
+.db-rituals article:first-child {padding-left:0;border-left:0}
+.db-symbol {width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-content:center;background:#e4ecdd;color:#32694b;font:1.7rem/1 Georgia,serif}
+.db-rituals article:nth-child(2n) .db-symbol {background:#f3e7d2;color:#8e6022}
+.db-rituals h3 {font:500 1.3rem/1.18 Georgia,serif;margin:.7rem 0 .35rem}
+.db-rituals p {font-size:.93rem;line-height:1.45;margin:0 0 .6rem}
+.db-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:740px) {
+  .db-rituals {grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem 0}
+  .db-rituals article:nth-child(odd) {border-left:0;padding-left:0}
+  .db-rituals article:nth-child(even) {padding-right:0}
+}
+@media (max-width:420px) { .db-rituals article {padding-left:.8rem;padding-right:.8rem} }
