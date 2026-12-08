@@ -49,7 +49,11 @@ $('settings').onsubmit=e=>{
 };
 drawSky($('sky'));
 const refreshDay=mountDay($('calendar'),$('habits'),$('fun'),()=>details(profile.birth)?.sign || '', d=>{
-  const label = d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  $('heroDate').textContent=label[0].toUpperCase()+label.slice(1);
+  const pieces = new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long'}).formatToParts(d);
+  $('folioDay').textContent = String(d.getDate()).padStart(2,'0');
+  $('folioMonth').textContent = pieces.find(part=>part.type==='month').value;
+  $('folioWeek').textContent = d.toLocaleDateString('ru-RU',{weekday:'long'})+' · '+d.getFullYear();
 });
 mountNews($('news'),profile.interests || []);
+
+
